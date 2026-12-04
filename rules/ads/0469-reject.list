@@ -1,0 +1,8 @@
+# 保留原始顺序；策略由引用处指定。
+DOMAIN,httpdns.kg.qq.com,extended-matching
+DOMAIN,httpdns.bilivideo.com,extended-matching
+DOMAIN,httpdns.browser.miui.com,extended-matching
+DOMAIN,resolver.msg.xiaomi.net,extended-matching
+DOMAIN,httpdns.alicdn.com,extended-matching
+DOMAIN,httpdns-api.aliyuncs.com,extended-matching
+DOMAIN,httpdns-sc.aliyuncs.com,extended-matching

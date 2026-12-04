@@ -1,0 +1,4 @@
+# 保留原始顺序；策略由引用处指定。
+URL-REGEX,^http:\/\/api\.weibo\.cn\/\d+\/httpdns\/config,extended-matching
+URL-REGEX,^http:\/\/api\.weibo\.cn\/httpdns\/config,extended-matching
+URL-REGEX,^http:\/\/103\.41\.167\.237\/v2\/resolv,extended-matching

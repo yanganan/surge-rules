@@ -1,0 +1,4 @@
+# 保留原始顺序；策略由引用处指定。
+DOMAIN-KEYWORD,beei.org,extended-matching
+DOMAIN-KEYWORD,devmate.com,extended-matching
+DOMAIN-KEYWORD,setapp.com,extended-matching

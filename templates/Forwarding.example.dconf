@@ -1,0 +1,107 @@
+[Proxy Group]
+订阅节点 = select, policy-path=https://example.invalid/subscription.conf, update-interval=21600, policy-regex-filter=^(?!.*(?:69云|重要提示|教学服|资源服|流量|到期|官网|网址|订阅|直接连接)).+$
+emby-通用 = select, 香港时延优选, 美国时延优选, 日本时延优选, DMIT-private, 新国时延优选, 台湾时延优选
+最终地点 = url-test, interval=600, include-other-group=订阅节点, policy-regex-filter=^(?!DMIT-private$).*香港.*$
+emby-69专用 = url-test, interval=600, include-other-group=订阅节点, policy-regex-filter=^(?!DMIT-private$).+$
+香港手动策略 = select, include-other-group=订阅节点, policy-regex-filter=(?i)^(?!DMIT-private$)(?:(?=.*(🇭🇰|香港|(\b(HK|Hong)(\d+)?\b)))(?!.*(回国|校园|游戏|🎮|(\b(GAME)(\d+)?\b))).*)$
+台湾手动策略 = select, include-other-group=订阅节点, policy-regex-filter=(?i)^(?!DMIT-private$)(?:(?=.*(🇹🇼|台湾|(\b(TW|Tai|Taiwan)(\d+)?\b)))(?!.*(回国|校园|游戏|🎮|(\b(GAME)(\d+)?\b))).*)$
+日本手动策略 = select, include-other-group=订阅节点, policy-regex-filter=(?i)^(?!DMIT-private$)(?:(?=.*(🇯🇵|日本|川日|东京|大阪|泉日|埼玉|(\b(JP|Japan)(\d+)?\b)))(?!.*(回国|校园|游戏|🎮|(\b(GAME)(\d+)?\b))).*)$
+新国手动策略 = select, include-other-group=订阅节点, policy-regex-filter=(?i)^(?!DMIT-private$)(?:(?=.*(🇸🇬|新加坡|狮|(\b(SG|Singapore)(\d+)?\b)))(?!.*(回国|校园|游戏|🎮|(\b(GAME)(\d+)?\b))).*)$
+美国手动策略 = select, include-other-group=订阅节点, policy-regex-filter=(?i)^(?!DMIT-private$)(?:(?=.*(🇺🇸|美国|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|(\b(US|United States)(\d+)?\b)))(?!.*(回国|校园|游戏|🎮|(\b(GAME)(\d+)?\b))).*)$
+全球手动策略 = select, include-other-group=订阅节点, policy-regex-filter=(?i)^(?!DMIT-private$)(?:(?=.*(.))(?!.*(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel)\b|(\d{4}-\d{2}-\d{2}|\dG)))).*)$
+香港时延优选 = url-test, interval=60, tolerance=50, include-other-group=订阅节点, policy-regex-filter=(?i)^(?!DMIT-private$)(?:(?=.*(🇭🇰|香港|(\b(HK|Hong)(\d+)?\b)))(?!.*(回国|校园|游戏|🎮|(\b(GAME)(\d+)?\b))).*)$
+台湾时延优选 = url-test, interval=60, tolerance=50, include-other-group=订阅节点, policy-regex-filter=(?i)^(?!DMIT-private$)(?:(?=.*(🇹🇼|台湾|(\b(TW|Tai|Taiwan)(\d+)?\b)))(?!.*(回国|校园|游戏|🎮|(\b(GAME)(\d+)?\b))).*)$
+日本时延优选 = url-test, interval=60, tolerance=50, include-other-group=订阅节点, policy-regex-filter=(?i)^(?!DMIT-private$)(?:(?=.*(🇯🇵|日本|川日|东京|大阪|泉日|埼玉|(\b(JP|Japan)(\d+)?\b)))(?!.*(回国|校园|游戏|🎮|(\b(GAME)(\d+)?\b))).*)$
+新国时延优选 = url-test, interval=60, tolerance=50, include-other-group=订阅节点, policy-regex-filter=(?i)^(?!DMIT-private$)(?:(?=.*(🇸🇬|新加坡|狮|(\b(SG|Singapore)(\d+)?\b)))(?!.*(回国|校园|游戏|🎮|(\b(GAME)(\d+)?\b))).*)$
+美国时延优选 = url-test, interval=60, tolerance=50, include-other-group=订阅节点, policy-regex-filter=(?i)^(?!DMIT-private$)(?:(?=.*(🇺🇸|美国|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|(\b(US|United States)(\d+)?\b)))(?!.*(回国|校园|游戏|🎮|(\b(GAME)(\d+)?\b))).*)$
+兜底后备策略 = fallback, 美国时延优选, interval=60
+
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0002-default.list,最终地点
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0003-direct.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0004-media.list,emby-通用
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0006-dmit.list,DMIT-private
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0007-direct.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0010-hong-kong.list,香港时延优选
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0011-japan.list,日本时延优选
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0012-united-states.list,美国时延优选
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/ads/0013-reject.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0014-direct.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0016-hong-kong.list,香港时延优选
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0017-direct.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0018-united-states.list,美国时延优选
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0019-direct.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0020-united-states.list,美国时延优选
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0021-direct.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0025-united-states.list,美国时延优选
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0026-direct.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0027-media-provider.list,emby-69专用
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0028-media.list,emby-通用
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0029-direct.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0032-default.list,最终地点
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0035-direct.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0036-media.list,emby-通用
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0037-default.list,最终地点
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0038-direct.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0039-hong-kong.list,香港时延优选
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0040-media-provider.list,emby-69专用
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0041-direct.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0042-media-provider.list,emby-69专用
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0043-direct.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0046-media-provider.list,emby-69专用
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0047-direct.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0050-default.list,最终地点
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0051-direct.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0053-media-provider.list,emby-69专用
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0054-direct.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0056-hong-kong.list,香港时延优选
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0057-direct.list,DIRECT
+IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/ads/0065-reject.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/0067-direct.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/ads/0068-reject.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/ads/0070-reject.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/ads/0178-reject.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/ads/0179-reject.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/ads/0244-reject.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/ads/0245-reject.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/ads/0397-reject.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/ads/0399-reject-tinygif.list,REJECT-TINYGIF
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/ads/0401-reject.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/ads/0409-reject.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/ads/0413-reject.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/ads/0426-reject.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/ads/0469-reject.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/ads/0476-reject.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/ads/0477-reject.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/ads/0496-reject.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/ads/0498-reject.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/ads/0501-reject.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/ads/0506-reject.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/ads/0525-reject.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/ads/0529-reject.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/ads/0532-reject.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/ads/0534-reject.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/ads/0537-reject.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/ads/0539-reject.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/ads/0544-reject.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/ads/0545-reject.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/ads/0547-reject.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/ads/2050-reject-drop.list,REJECT-DROP
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/ads/2063-reject.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Gemini/Gemini.list,美国时延优选,extended-matching,no-resolve
+RULE-SET,https://raw.githubusercontent.com/IamNewHands/loon-rules/main/loon/Telegram.lsr,DMIT-private,extended-matching,no-resolve
+RULE-SET,https://raw.githubusercontent.com/IamNewHands/loon-rules/main/loon/AI.lsr,DMIT-private,extended-matching,no-resolve
+RULE-SET,https://raw.githubusercontent.com/IamNewHands/loon-rules/main/loon/SpeedtestInternational.lsr,香港时延优选,extended-matching,no-resolve
+RULE-SET,https://raw.githubusercontent.com/yanganan/surge-rules/codex/organize-surge/rules/custom/3519-direct.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/IamNewHands/loon-rules/main/loon/GitHub.lsr,DMIT-private,extended-matching,no-resolve
+RULE-SET,https://raw.githubusercontent.com/IamNewHands/loon-rules/main/loon/Netflix.lsr,美国时延优选,extended-matching,no-resolve
+RULE-SET,https://raw.githubusercontent.com/IamNewHands/loon-rules/main/loon/YouTube.lsr,DMIT-private,extended-matching,no-resolve
+RULE-SET,https://raw.githubusercontent.com/IamNewHands/loon-rules/main/loon/Twitter.lsr,DMIT-private,extended-matching,no-resolve
+RULE-SET,https://raw.githubusercontent.com/IamNewHands/loon-rules/main/loon/Spotify.lsr,日本时延优选,extended-matching,no-resolve
+RULE-SET,https://raw.githubusercontent.com/IamNewHands/loon-rules/main/loon/Google.lsr,美国时延优选,extended-matching,no-resolve
+RULE-SET,https://raw.githubusercontent.com/IamNewHands/loon-rules/main/loon/OneDrive.lsr,DIRECT,extended-matching,no-resolve
+RULE-SET,https://raw.githubusercontent.com/IamNewHands/loon-rules/main/loon/LAN_SPLITTER.lsr,DIRECT,no-resolve
+IP-CIDR,100.64.0.0/10,DIRECT
+GEOIP,CN,DIRECT
+FINAL,DMIT-private,dns-failed

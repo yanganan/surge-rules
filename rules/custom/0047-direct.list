@@ -1,0 +1,4 @@
+# 保留原始顺序；策略由引用处指定。
+DOMAIN-KEYWORD,makima.online,extended-matching
+DOMAIN-SUFFIX,jiashule.com,extended-matching
+DOMAIN-KEYWORD,wnflb99.com,extended-matching

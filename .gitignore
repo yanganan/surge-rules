@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+work/
+private/
+*.private.conf
+*.p12
+*.key
+*.log
+.agent/activity.jsonl

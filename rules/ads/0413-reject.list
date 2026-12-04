@@ -1,0 +1,14 @@
+# 保留原始顺序；策略由引用处指定。
+URL-REGEX,^http:\/\/((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)(?:\/v?[0-9]+)?\/(?:sign_)?(?:(?:d|ss)[46]?|resolve)\?,extended-matching
+URL-REGEX,^http:\/\/\[[0-9a-fA-F:]+\](?:\/v?[0-9]+)?\/(?:sign_)?(?:(?:d|ss)[46]?|resolve)\?,extended-matching
+DOMAIN,yyapp-httpdns.gslb.yy.com,extended-matching
+DOMAIN,union-httpdns.gslb.yy.com,extended-matching
+DOMAIN,yuyin-httpdns.gslb.yy.com,extended-matching
+DOMAIN,httpdns-v6.gslb.yy.com,extended-matching
+URL-REGEX,^http:\/\/103\.44\.58\.64\/md\?,extended-matching
+URL-REGEX,^http:\/\/cdn\.wup\.huya\.com\/launch\/queryHttpDns,extended-matching
+DOMAIN,dns2.q2cdn.com,extended-matching
+URL-REGEX,^http:\/\/xmc\.ximalaya\.com\/xmlymain-login-web\/login\/,extended-matching
+DOMAIN,dns.weixin.qq.com,extended-matching
+DOMAIN,dns.weixin.qq.com.cn,extended-matching
+DOMAIN,aedns.weixin.qq.com,extended-matching

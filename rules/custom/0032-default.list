@@ -1,0 +1,4 @@
+# 保留原始顺序；策略由引用处指定。
+DOMAIN-KEYWORD,xlog.app,extended-matching
+DOMAIN-SUFFIX,vi-hk-1.vfing.de,extended-matching
+DOMAIN-KEYWORD,su.viclub.top,extended-matching
