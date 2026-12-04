@@ -1,0 +1,6 @@
+# 保留原始顺序；策略由引用处指定。
+DOMAIN-KEYWORD,sharecuts.cn,extended-matching
+DOMAIN-KEYWORD,locklauncher.com,extended-matching
+DOMAIN-KEYWORD,feishu.cn,extended-matching
+DOMAIN,localhost,extended-matching
+DOMAIN-SUFFIX,local,extended-matching

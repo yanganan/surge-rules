@@ -1,0 +1,5 @@
+# 保留原始顺序；策略由引用处指定。
+USER-AGENT,httpdns*
+USER-AGENT,httpsdns*
+USER-AGENT,Httpdns*
+USER-AGENT,Httpsdns*

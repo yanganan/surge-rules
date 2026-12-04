@@ -1,0 +1,3 @@
+# 保留原始顺序；策略由引用处指定。
+AND,((DOMAIN-KEYWORD,-ad-,extended-matching), (DOMAIN-SUFFIX,byteimg.com,extended-matching))
+AND,((DOMAIN-KEYWORD,ads,extended-matching), (DOMAIN-KEYWORD,-normal.zijieapi.com,extended-matching))

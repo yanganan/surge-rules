@@ -1,0 +1,20 @@
+# 保留原始顺序；策略由引用处指定。
+DOMAIN,dotserver.douyucdn.cn,extended-matching
+DOMAIN,hdns.ksyun.com,extended-matching
+DOMAIN,httpdns.push.oppomobile.com,extended-matching
+DOMAIN,httpdns.ocloud.oppomobile.com,extended-matching
+DOMAIN,kuaishou.httpdns.pro,extended-matching
+DOMAIN,httpdns.kwd.inkuai.com,extended-matching
+DOMAIN,apidns.kwd.inkuai.com,extended-matching
+DOMAIN,apidns-js.kwd.inkuai.com,extended-matching
+DOMAIN,httpdns.meituan.com,extended-matching
+DOMAIN,httpdnsmultiapi.meituan.com,extended-matching
+DOMAIN,httpdnsmultiapivip.meituan.com,extended-matching
+URL-REGEX,^http:\/\/103\.37\.155\.60\/fetch,extended-matching
+DOMAIN,httpdns.music.163.com,extended-matching
+DOMAIN,httpdns.n.netease.com,extended-matching
+DOMAIN,httpdns-sdk.n.netease.com,extended-matching
+DOMAIN,httpdns.yunxindns.com,extended-matching
+DOMAIN,lofter.httpdns.c.163.com,extended-matching
+DOMAIN,music.httpdns.c.163.com,extended-matching
+DOMAIN,httpdns.yunxindns.com,extended-matching

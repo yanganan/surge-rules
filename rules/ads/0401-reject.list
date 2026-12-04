@@ -1,0 +1,9 @@
+# 保留原始顺序；策略由引用处指定。
+DOMAIN,mall-dsp2.qinlinkeji.com,extended-matching
+DOMAIN,mallapi2.qinlinkeji.com,extended-matching
+DOMAIN,open-pixon.ads-pixiv.net,extended-matching
+DOMAIN,amap-aos-info-nogw.amap.com,extended-matching
+DOMAIN,free-aos-cdn-image.amap.com,extended-matching
+DOMAIN-SUFFIX,v.smtcdns.com,extended-matching
+DOMAIN-KEYWORD,httpdns,extended-matching
+DOMAIN-KEYWORD,httpsdns,extended-matching

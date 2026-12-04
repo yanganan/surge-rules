@@ -1,0 +1,20 @@
+# 保留原始顺序；策略由引用处指定。
+DOMAIN,amdc.alipay.com,extended-matching
+DOMAIN,ucdc.upaas.quark.cn,extended-matching
+DOMAIN,httpdns.danuoyi.tbcache.com,extended-matching
+DOMAIN,httpdns.cctv.com,extended-matching
+DOMAIN,httpdns-browser.platform.dbankcloud.cn,extended-matching
+DOMAIN,httpdns.huaweicloud.com,extended-matching
+DOMAIN,httpdns.c.cdnhwc2.com,extended-matching
+DOMAIN,httpdns.platform.dbankcloud.cn,extended-matching
+DOMAIN,httpdns.platform.dbankcloud.com,extended-matching
+DOMAIN,httpdns1.cc.cdnhwc5.com,extended-matching
+DOMAIN,doh.ptqy.gitv.tv,extended-matching
+DOMAIN,httpdns.baidu.com,extended-matching
+DOMAIN,httpsdns.baidu.com,extended-matching
+DOMAIN,httpdns.bcelive.com,extended-matching
+DOMAIN,httpdns.baidubce.com,extended-matching
+DOMAIN,dns.iqiyi.com,extended-matching
+DOMAIN,doh.iqiyi.com,extended-matching
+DOMAIN,dns.qiyipic.iqiyi.com,extended-matching
+DOMAIN,httpdns.n.shifen.com,extended-matching

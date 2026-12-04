@@ -1,0 +1,3 @@
+# 保留原始顺序；策略由引用处指定。
+URL-REGEX,^http:\/\/p\.kuaidi100\.com\/mobile\/mobileapi\.do,extended-matching
+URL-REGEX,^http:\/\/p\.kuaidi100\.com\/advertisement\/,extended-matching

@@ -1,0 +1,6 @@
+# 保留原始顺序；策略由引用处指定。
+IP-CIDR,101.124.19.122/32,no-resolve
+IP-CIDR6,2402:db40:5100:1011::5/128,no-resolve
+IP-CIDR,103.224.222.208/32,no-resolve
+IP-CIDR,119.29.29.98/32,no-resolve
+IP-CIDR,119.29.29.99/32,no-resolve

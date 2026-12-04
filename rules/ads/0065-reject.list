@@ -1,0 +1,3 @@
+# 保留原始顺序；策略由引用处指定。
+URL-REGEX,^http?:\/\/(discardrp|startup)\.umetrip\.com\/gateway\/api\/umetrip\/native,extended-matching
+DOMAIN-KEYWORD,adstrategy,extended-matching

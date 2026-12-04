@@ -1,0 +1,4 @@
+# 保留原始顺序；策略由引用处指定。
+DOMAIN,httpdns.ocloud.heytapmobi.com,extended-matching
+DOMAIN,httpdns.push.heytapmobi.com,extended-matching
+DOMAIN,dns.jd.com,extended-matching

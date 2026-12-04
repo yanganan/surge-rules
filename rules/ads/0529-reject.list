@@ -1,0 +1,4 @@
+# 保留原始顺序；策略由引用处指定。
+DOMAIN,httpdns.zybang.com,extended-matching
+DOMAIN,httpdns.calorietech.com,extended-matching
+DOMAIN,dns.weibo.cn,extended-matching

@@ -1,0 +1,6 @@
+# 保留原始顺序；策略由引用处指定。
+DOMAIN,hd.xiaojukeji.com,extended-matching
+DOMAIN,httpdns.zybang.com,extended-matching
+DOMAIN,serveraddr.service.kugou.com,extended-matching
+DOMAIN,twns.p2ptun.qq.com,extended-matching
+DOMAIN,tp2p.kg.qq.com,extended-matching

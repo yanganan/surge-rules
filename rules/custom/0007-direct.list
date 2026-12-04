@@ -1,0 +1,4 @@
+# 保留原始顺序；策略由引用处指定。
+DOMAIN-SUFFIX,nrd.nie.163.com,extended-matching
+DOMAIN,uuyc.webapp.163.com,extended-matching
+DOMAIN,nrd-ugc.fp.ps.netease.com,extended-matching
