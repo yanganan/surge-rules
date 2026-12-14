@@ -1,0 +1,17 @@
+# 自定义代理域名（位于 direct-personal 之前以匹配 cdn.jiashule.com）
+DOMAIN-SUFFIX,cdn.jiashule.com,extended-matching
+DOMAIN-SUFFIX,v2ex.com,extended-matching
+DOMAIN-KEYWORD,modelservice,extended-matching
+DOMAIN-KEYWORD,sehuatang,extended-matching
+DOMAIN-SUFFIX,bfl.ml,extended-matching
+DOMAIN,mfile.z.ai,extended-matching
+DOMAIN-KEYWORD,apple-relay.apple.com,extended-matching
+DOMAIN-SUFFIX,us3.staryuki.me,extended-matching
+DOMAIN-KEYWORD,google.com,extended-matching
+DOMAIN-KEYWORD,xlog.app,extended-matching
+DOMAIN-SUFFIX,vi-hk-1.vfing.de,extended-matching
+DOMAIN-KEYWORD,su.viclub.top,extended-matching
+DOMAIN-KEYWORD,docker.io,extended-matching
+DOMAIN-KEYWORD,cloudflare.com,extended-matching
+DOMAIN-KEYWORD,linux.do,extended-matching
+DOMAIN-KEYWORD,notion.so,extended-matching

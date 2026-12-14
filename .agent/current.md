@@ -1,15 +1,14 @@
 # 当前状态
 
 <!-- project-state:current:start -->
-- 项目目标：整理 Surge 节点订阅、规则集、iOS Tailscale 与跨设备配置同步
-- 当前任务：Surge 规则发布与配置安装，等待实际切换验收
-- 状态：in_progress
-- 已完成/摘要：72 个规则集已发布且全部下载比对一致；草稿 PR #1；Mac/iOS 新配置已并排安装并在界面可见；私密安装包已生成
-- 下一步：用户在更多→配置选择 Surge-Organized-Mac 并应用后，验证真实联网；再验证 iOS 内置 Tailscale 与 iCloud 跨设备重载；主力 Mac 集成 PR #1
-- 验证证据：https://github.com/yanganan/surge-rules/pull/1；6 项单测通过；8 次离线语法检查通过；72/72 新规则下载逐字一致；12 个原规则源 HTTP 200；原文件哈希未变
-- 真实观察：界面确认当前原配置、增强模式激活、新入口存在；外部修改自动重载关闭，配置仍在本地 Profiles；自动选择新入口未成功，未应用切换
+- 项目目标：整理 Surge 自建节点订阅、规则集与多台 Mac（公司双机 + 家里 Mac mini 网关）+ iOS 自动同步方案
+- 当前任务：规则集重构为 8 个精简集合、切换为全自建 VPS 节点（去除 69 云）并通过 vps-us-arm sub-server 托管同步
+- 状态：active
+- 已完成/摘要：合并 codex/organize-surge 到 main；72 个规则文件重构去重为 8 个；移除 69 云与 Mac 端 LocalFeatures 历史脚本；新增 render.py、3 套角色托管模板（office/home/ios）与 sync-fleet.sh 一键同步脚本；10 项单测与 3 份 surge-cli --check 全过
+- 下一步：在 vps-us-arm 扩展 sub-server.py 输出 Surge 节点列表与三套 Managed Config，完成公网 HTTPS 与 surge-cli --check 端到端实测
+- 验证证据：python3 -m unittest 10/10 OK；surge-cli --check surge-office/home/ios.conf 全部 OK
 - 项目经验主题：.agent/topics/surge-rule-migration.md
 - 知识沉淀状态：candidate
-- 剩余风险：CLI 暂无法连接运行时；需用户手动切换后验证；iOS 登录、服务访问与跨设备同步尚未观察；规则地址当前指向 codex 分支，集成后须改为 main 再删除分支
-- 更新时间：2026-12-04T17:18:14+08:00
+- 剩余风险：旧分支 codex/organize-surge 暂保留以防旧设备断链；家里 Mac mini 到货接入 Tailscale 后将其 SSH 别名加入 sync-fleet.sh
+- 更新时间：2026-12-14T16:15:00+08:00
 <!-- project-state:current:end -->

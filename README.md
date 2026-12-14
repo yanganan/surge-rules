@@ -1,72 +1,39 @@
-# Surge 规则集与配置模板
+# Surge 自建节点托管配置与规则集
 
-将已有 Surge 配置中的节点改成订阅来源，并把普通规则拆成可从 GitHub 更新的规则集。
-仓库只保存规则、脱敏模板、校验工具和维护记录。真实订阅地址、DMIT 定义及完整配置保存在本地。
+以单一来源（Git + 自建 `sub-server`）统一管理多台 Mac（公司双机 + 家里 Mac mini 网关）与 iOS 的 Surge 配置，彻底移除 69 云订阅和 Mac 端冗余 iOS 脚本，全部使用自部署 VPS 节点（DMIT + 6 台 Oracle）。
 
-## 当前使用方式
+## 架构与同步方式（不依赖 iCloud）
 
-- 规则发布在 `codex/organize-surge` 分支。模板中的地址指向该分支，更新同一文件后客户端可按周期重新下载。
-- `main` 仍保留初始版本，迁移审阅后再由主力 Mac 集成。集成时需统一把配置中的分支地址改成 `main`，并验证后再删除迁移分支。
-- `rules/custom/` 为自定义分流，`rules/ads/` 为拦截规则；文件名的数字表示原配置中的规则起点。
-- `rules/manifest.json` 记录每个集合的策略、扩展匹配边界和迁移条数。
-- `templates/` 仅供参考。订阅地址使用 `example.invalid`，DMIT 使用本地 SOCKS5 占位，不能直接作为可用配置。
+1. **规则单源（本仓库 `main` 分支）**：
+   - 将原 72 个碎片规则文件整理去重为 **8 个规则集**（`rules/custom/` 4 个 + `rules/ads/` 4 个），配合 12 个外部上游规则集。
+   - 本仓库为公开仓库，**严禁保存任何订阅 Token、节点 UUID、私钥或真实 VPS IP**。
+2. **动态托管配置（`vps-us-arm` 的 `sub-server`）**：
+   - 读取现有自建代理清单 `config.yaml` 与服务端私密扩展节点 `/etc/sub-server/surge-extra-proxies.list`（`0600`），通过 `scripts/render.py` 实时渲染：
+     - `/s/<token>/surge-nodes.list`：纯 Surge 节点订阅列表（可用于 `policy-path` 或 Shadowrocket/Stash）
+     - `/s/<token>/surge-office.conf`：公司 Mac 托管配置（兼容 CorpLink、系统 Tailscale，无 iOS 去广告脚本）
+     - `/s/<token>/surge-home.conf`：家里 Mac mini 网关托管配置（固定 DNS、放行 Tailscale/LAN/STUN，严禁泛 MITM）
+     - `/s/<token>/surge-ios.conf`：iPhone/iPad 托管配置（内置 `[Tailscale tailnet]`）
+   - 自动抽取所有自建 VPS 的 IPv4 地址生成 `IP-CIDR,<ip>/32,DIRECT,no-resolve`，防管理回环。
+3. **自动同步与即时重载**：
+   - 各设备通过 `#!MANAGED-CONFIG` 每小时自动拉取最新配置。
+   - 在主力 Mac 修改规则或模板后，执行 `./scripts/sync-fleet.sh` 一键完成：单测 + `surge-cli --check` → 推送 `main` → 同步模板至 `vps-us-arm` → 通过 Tailscale 触发在线 Mac 立刻 `managed-profile update` 与 `external-resource update all`。
 
-## 节点
+## 策略组结构
 
-真实配置通过 `订阅节点` 的 `policy-path` 导入订阅的 `[Proxy]` 内容，每 6 小时检查更新。
-各地区策略组用 `include-other-group=订阅节点` 和原有地区表达式筛选。DMIT 独立保留，不加入订阅测速。
-订阅内的公告、教学入口及直连占位不作为可用代理；当前 53 个订阅代理中筛得 48 个成员。
-韩国没有可用节点，因此暂不生成未被规则引用的韩国分组。
+- `🚀 主力出口`（`select`）：日常总入口，默认走 `⚡️ DMIT 主力`
+- `⚡️ DMIT 主力`（`fallback`）：`⚡️ DMIT 节点`（Reality → HY2）→ `🇺🇸 美区自动优选` → `🇸🇦 沙特备用优选`
+- `🇺🇸 美区自动优选`（`url-test`）：覆盖 DMIT + 3 台 Oracle 美区（VLESS + HY2）
+- `🇸🇦 沙特备用优选`（`url-test`）：覆盖 3 台 Oracle 沙特（VLESS + HY2）
+- `🤖 AI 专用`（`select`）：Gemini / AI / Google
+- `🎬 影音 Emby`（`select`）：Emby 与流媒体（已剔除 69 云）
+- `🌐 全部节点手动`（`select`）：全部自建节点手动指定
 
-直接读取完整订阅配置的 `[Proxy]` 需要 **Surge Mac 6.12+ / iOS 6.0+**。
-旧版本请先升级；不要把完整订阅文件改名成代理列表后交给旧版解析器。
-参见 [官方策略导入说明](https://manual.nssurge.com/policy-groups/policy-including.html)。
-
-## 规则与优先级
-
-本次迁移原有 3,536 条规则中的 3,515 条，生成 72 个集合；保留原有 12 个远程规则源。
-本机进程、个人 IP 路由、GEOIP 和 FINAL 留在私密配置中。
-全部条目展开后与原配置顺序和参数一致，198 条重复规则暂保留。
-
-同一策略的连续规则才会合并。`extended-matching` 不同的规则会分开，因为集合内任一域名规则启用该参数，
-会影响整个集合的域名匹配。`no-resolve` 保留在各成员行，不提升到整个集合。
-因此文件数量比按策略简单合并更多，目的是保留原来的优先级和匹配边界。
-参见 [官方规则集说明](https://manual.nssurge.com/rules/ruleset.html)。
-
-## iOS Tailscale 与同步
-
-iOS 入口增加 Surge 内置的 Tailscale 策略，并优先把 `100.64.0.0/10` 交给该策略。
-在每台设备的 Surge 策略编辑器里分别完成交互登录；身份保存在各设备本地。
-自动 MagicDNS 路由保持启用。先关闭独立 Tailscale VPN，再使用 Surge 入口测试 tailnet 内服务。
-Mac 入口继续使用已有的系统 Tailscale 路径。
-参见 [官方 Tailscale 说明](https://manual.nssurge.com/policies/tailscale.html)。
-
-共享文件可以放在 Surge 的 iCloud 配置目录，Mac/iOS 分别选择自己的入口：
-
-```text
-Surge-Mac.conf           Mac 入口
-Surge-iOS.conf           iPhone/iPad 入口
-PrivateProxies.dconf     私密 DMIT 定义
-Forwarding.dconf         共享订阅来源、策略组、规则引用
-LocalFeatures.dconf      原有重写、脚本和 MITM 等本地功能
-```
-
-三个共享文件必须和两个入口放在同一目录，文件名保持不变。只导入单个入口而缺少依赖文件会失败。
-不要把入口导入成不再引用原文件的独立副本后，期待它继续随 iCloud 更新。
-配置文件同步、客户端重载、订阅刷新、规则集刷新是不同步骤；iCloud 文件到达不代表运行中的客户端已经应用。
-修改后先确认另一设备看到新内容，再重载配置并核对实际分流。跨设备自动重载仍待实测。
-参见 [官方配置分离说明](https://manual.nssurge.com/profile/format.html)。
-
-## 维护与验证
-
-编辑规则时保留集合在 `Forwarding.dconf` 中的引用位置；需要不同策略或不同扩展匹配语义时新建集合。
-原文件内已有的上游引用继续由原作者维护，不把下载快照提交到本仓库。
+## 日常修改与发布
 
 ```bash
+# 仅跑本地测试
 python3 -m unittest discover -s tests -v
-git diff --check
-/Applications/Surge.app/Contents/Applications/surge-cli --check templates/Surge-Mac.example.conf
-/Applications/Surge.app/Contents/Applications/surge-cli --check templates/Surge-iOS.example.conf
-```
 
-验收覆盖范围与设备端待办见 [迁移验收记录](docs/migration-validation.md)。
+# 校验 + 推送 GitHub + 同步 vps-us-arm + 触发各在线 Mac 立即生效
+./scripts/sync-fleet.sh
+```

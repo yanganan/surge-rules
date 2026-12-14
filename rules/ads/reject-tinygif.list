@@ -1,0 +1,3 @@
+# 去广告拦截（REJECT-TINYGIF）
+URL-REGEX,^http:\/\/p\.kuaidi100\.com\/mobile\/mobileapi\.do,extended-matching
+URL-REGEX,^http:\/\/p\.kuaidi100\.com\/advertisement\/,extended-matching

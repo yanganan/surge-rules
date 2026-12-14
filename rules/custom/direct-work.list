@@ -1,0 +1,20 @@
+# 工作、国内 AI/开发与 Apple 认证直连
+DOMAIN-SUFFIX,nrd.nie.163.com,extended-matching
+DOMAIN,uuyc.webapp.163.com,extended-matching
+DOMAIN,nrd-ugc.fp.ps.netease.com,extended-matching
+DOMAIN-KEYWORD,api.z.ai,extended-matching
+DOMAIN-SUFFIX,api.chatglm.site,extended-matching
+DOMAIN-KEYWORD,zhipuai-infra.cn,extended-matching
+DOMAIN-SUFFIX,zphz.cn,extended-matching
+DOMAIN-SUFFIX,chatglm.cn,extended-matching
+DOMAIN-KEYWORD,bigmodel.cn,extended-matching
+DOMAIN-KEYWORD,dev.bigmodel.cn,extended-matching
+DOMAIN-KEYWORD,glm.ai,extended-matching
+DOMAIN-KEYWORD,vidu.cn,extended-matching
+DOMAIN-KEYWORD,docs.siliconflow.cn,extended-matching
+DOMAIN-KEYWORD,feishu.cn,extended-matching
+DOMAIN,account.apple.com,extended-matching
+DOMAIN,appleid.cdn-apple.com,extended-matching
+DOMAIN,idmsa.apple.com,extended-matching
+DOMAIN,gsa.apple.com,extended-matching
+DOMAIN,appleid.apple.com,extended-matching
