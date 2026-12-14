@@ -326,9 +326,6 @@ URL-REGEX,^http:\/\/103\.44\.58\.64\/md\?,extended-matching
 URL-REGEX,^http:\/\/cdn\.wup\.huya\.com\/launch\/queryHttpDns,extended-matching
 DOMAIN,dns2.q2cdn.com,extended-matching
 URL-REGEX,^http:\/\/xmc\.ximalaya\.com\/xmlymain-login-web\/login\/,extended-matching
-DOMAIN,dns.weixin.qq.com,extended-matching
-DOMAIN,dns.weixin.qq.com.cn,extended-matching
-DOMAIN,aedns.weixin.qq.com,extended-matching
 DOMAIN,httpdns.kg.qq.com,extended-matching
 DOMAIN,httpdns.bilivideo.com,extended-matching
 DOMAIN,httpdns.browser.miui.com,extended-matching

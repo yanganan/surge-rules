@@ -1,4 +1,13 @@
 # 个人直连与特定例外（位于 proxy-media 之前以覆盖 emby3.mcjoker.xyz）
+# 微信核心域名、图片/视频 CDN 与直连服务（防海外腾讯 IP 误入 FINAL 代理导致图片视频加载慢/UDP 失败）
+DOMAIN-SUFFIX,weixin.qq.com,extended-matching
+DOMAIN-SUFFIX,wechat.com,extended-matching
+DOMAIN-SUFFIX,wx.qq.com,extended-matching
+DOMAIN-SUFFIX,qpic.cn,extended-matching
+DOMAIN-SUFFIX,qlogo.cn,extended-matching
+DOMAIN-SUFFIX,weixinbridge.com,extended-matching
+DOMAIN-SUFFIX,servicewechat.com,extended-matching
+DOMAIN-SUFFIX,tenpay.com,extended-matching
 DOMAIN,emby3.mcjoker.xyz,extended-matching
 DOMAIN,app.localhost.qaq.wiki,extended-matching
 DOMAIN-KEYWORD,hxm5.com,extended-matching
