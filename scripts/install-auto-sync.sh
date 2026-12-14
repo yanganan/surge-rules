@@ -52,8 +52,9 @@ LOCAL_VER=""
 [[ -f "$STATE_FILE" ]] && LOCAL_VER="$(tr -d '[:space:]' < "$STATE_FILE" 2>/dev/null || true)"
 [[ "$REMOTE_VER" == "$LOCAL_VER" ]] && exit 0
 
-TMP_CONF="$(mktemp "${TMPDIR:-/tmp}/surge-sync.XXXXXX.conf")"
-trap 'rm -f "$TMP_CONF"' EXIT
+TMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/surge-sync.XXXXXX")"
+TMP_CONF="${TMP_DIR}/profile.conf"
+trap 'rm -rf "$TMP_DIR"' EXIT
 
 curl -fsS --max-time 15 -A "Surge Mac/6.13.0" \
   "${BASE_URL%/}/s/${SUB_TOKEN}/${PROFILE_FILE}" -o "$TMP_CONF" || exit 0
