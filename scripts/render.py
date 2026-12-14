@@ -204,6 +204,7 @@ def render_managed_profile(
     managed_url: str,
     proxy_lines: list[str],
     ipv4_hosts: list[str],
+    http_api_key: str | None = None,
 ) -> str:
     if profile_name not in PROFILE_TEMPLATES:
         raise KeyError(f"Unsupported profile: {profile_name}")
@@ -214,8 +215,14 @@ def render_managed_profile(
     rendered_rules = shared_rules.replace(
         "{{DIRECT_VPS_RULES}}", render_direct_vps_rules(ipv4_hosts)
     )
+    http_api_line = (
+        f"http-api = {http_api_key.strip()}@127.0.0.1:6171"
+        if http_api_key and http_api_key.strip()
+        else ""
+    )
     rendered = (
         tmpl_text.replace("{{MANAGED_URL}}", managed_url)
+        .replace("{{HTTP_API_LINE}}", http_api_line)
         .replace("{{PROXIES}}", "\n".join(proxy_lines))
         .replace("{{SHARED_GROUPS}}", shared_groups)
         .replace("{{SHARED_RULES}}", rendered_rules)

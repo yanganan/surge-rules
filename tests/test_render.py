@@ -112,15 +112,22 @@ class RenderTests(unittest.TestCase):
                 f"https://example.invalid/s/token/{profile}",
                 lines,
                 ipv4s,
+                http_api_key="dummy-local-key",
             )
             self.assertIn(f"#!MANAGED-CONFIG https://example.invalid/s/token/{profile}", rendered)
             self.assertIn("IP-CIDR,198.51.100.1/32,DIRECT,no-resolve", rendered)
             self.assertNotIn("{{", rendered)
             self.assertNotIn("69yun69", rendered)
+            # 100.64.0.0/10 must NOT be in tun-excluded-routes on macOS (it overrides Tailscale utun!)
+            for rline in rendered.splitlines():
+                if rline.startswith("tun-excluded-routes"):
+                    self.assertNotIn("100.64.0.0/10", rline)
             if profile == "surge-ios.conf":
                 self.assertIn("[Tailscale tailnet]", rendered)
+                self.assertNotIn("http-api =", rendered)
             else:
                 self.assertNotIn("[Tailscale tailnet]", rendered)
+                self.assertIn("http-api = dummy-local-key@127.0.0.1:6171", rendered)
 
     def test_repo_rules_have_no_69yun_references(self):
         for p in (ROOT / "rules").rglob("*.list"):
