@@ -14,3 +14,5 @@ DOMAIN-KEYWORD,docker.io,extended-matching
 DOMAIN-KEYWORD,cloudflare.com,extended-matching
 DOMAIN-KEYWORD,linux.do,extended-matching
 DOMAIN-KEYWORD,notion.so,extended-matching
+DOMAIN-SUFFIX,tailscale.com,extended-matching
+DOMAIN-SUFFIX,tailscale.io,extended-matching
