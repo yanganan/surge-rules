@@ -88,6 +88,16 @@ def clash_proxy_to_surge(proxy: dict) -> tuple[str, str, str | None] | None:
             parts.append("tls=true")
             if proxy.get("skip-cert-verify"):
                 parts.append("skip-cert-verify=true")
+        net = str(proxy.get("network", "tcp")).lower()
+        if net == "ws":
+            ws_opts = proxy.get("ws-opts") or {}
+            parts.append("ws=true")
+            ws_path = ws_opts.get("path") or "/"
+            parts.append(f"ws-path={ws_path}")
+            ws_headers = ws_opts.get("headers") or {}
+            ws_host = ws_headers.get("Host") or ws_headers.get("host") or sni
+            if ws_host:
+                parts.append(f"ws-headers=Host:{ws_host}")
         if proxy.get("udp") is False:
             parts.append("udp-relay=false")
         return name, f"{name} = " + ", ".join(parts), server
@@ -198,6 +208,31 @@ def render_nodes_list(proxy_lines: list[str]) -> str:
     return header + "\n".join(proxy_lines) + "\n"
 
 
+def build_chained_proxy_lines(
+    proxy_lines: list[str],
+    underlying_proxy: str = "⚡️ DMIT 节点",
+) -> list[str]:
+    """Generate chained Surge proxies (underlying-proxy) for non-DMIT VLESS/TCP landing nodes."""
+    chained: list[str] = []
+    for line in proxy_lines:
+        if "=" not in line:
+            continue
+        name, rhs = [s.strip() for s in line.split("=", 1)]
+        if "underlying-proxy=" in rhs:
+            continue
+        if name.startswith(("🔗", "☁️")):
+            continue
+        if re.search(r"(?i)\bdmit\b", name):
+            continue
+        # Only chain TCP VLESS/Trojan landing nodes (avoid UDP HY2 over TCP entry)
+        if not rhs.lower().startswith(("vless,", "trojan,", "ss,")):
+            continue
+        base_label = re.sub(r"^(🇺🇸|🇸🇦)\s*", "", name).strip()
+        chain_name = f"🔗 {base_label}"
+        chained.append(f"{chain_name} = {rhs}, underlying-proxy={underlying_proxy}")
+    return chained
+
+
 def render_managed_profile(
     profile_name: str,
     templates_dir: Path,
@@ -212,6 +247,7 @@ def render_managed_profile(
     shared_groups = (templates_dir / "shared-groups.conf").read_text(encoding="utf-8").strip()
     shared_rules = (templates_dir / "shared-rules.conf").read_text(encoding="utf-8").strip()
 
+    all_proxies = list(proxy_lines) + build_chained_proxy_lines(proxy_lines)
     rendered_rules = shared_rules.replace(
         "{{DIRECT_VPS_RULES}}", render_direct_vps_rules(ipv4_hosts)
     )
@@ -223,7 +259,7 @@ def render_managed_profile(
     rendered = (
         tmpl_text.replace("{{MANAGED_URL}}", managed_url)
         .replace("{{HTTP_API_LINE}}", http_api_line)
-        .replace("{{PROXIES}}", "\n".join(proxy_lines))
+        .replace("{{PROXIES}}", "\n".join(all_proxies))
         .replace("{{SHARED_GROUPS}}", shared_groups)
         .replace("{{SHARED_RULES}}", rendered_rules)
     )
