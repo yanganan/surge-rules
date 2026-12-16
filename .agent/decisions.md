@@ -5,3 +5,10 @@
 - 只在连续规则的策略和 extended-matching 边界相同时合并，no-resolve 按行保留；暂不去重或跨优先级合并。
 - iOS 使用 Surge 内置 Tailscale 和交互登录，Mac 保留系统 Tailscale；两个入口共享三个依赖文件。
 - 原配置保持不变；规则先发布当前 codex 分支，main 集成交由主力 Mac。
+
+## 2026-12-16T21:08:53+08:00 项目目标更新
+
+- 旧目标：整理 Surge 节点订阅、规则集、iOS Tailscale 与跨设备配置同步
+- 新目标：维护 Surge 与 Loon 共享域名分流，分离桌面端和移动端组网配置
+- 原因：统一三台 Mac 的分流并保留官方 Tailscale
+- 依据：2dbf477

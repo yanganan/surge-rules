@@ -23,3 +23,8 @@ graduation_status: candidate
 
 来源：[Surge 规则集说明](https://manual.nssurge.com/rules/ruleset.html)、[配置格式](https://manual.nssurge.com/profile/format.html)。
 这是项目内经验候选，未写入 Obsidian。
+
+## Loon 桌面端验证
+
+- 先校验远程域名列表的内容哈希，再对比网络扩展的 InterfaceName 与实际路由。仅看到 Connected 无法证明目标流量经过该扩展。
+- 电脑端使用独立 Tailscale。移除 Loon 内置组网节点及关联规则，保留直连策略。实测将组网地址加入 bypass-tun 会让物理网关优先，不能以此替代路由验证。

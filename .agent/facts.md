@@ -10,3 +10,4 @@
 - 提交 6274db6 已推送到 origin/codex/organize-surge；72 个公开新规则集 HTTP 200 且与本地逐字一致；草稿 PR #1。
 - 已并排安装 5 个 Surge-Organized- 前缀的配置文件，安装入口语法检查通过，界面已列出两个入口。
 - 界面确认应用实际在运行且增强模式激活；当前配置仍为原 Loon-to-Surge-iOS，存储在本地 Profiles，“外部修改后自动重新载入”关闭。
+- 2026-12-16：2dbf477 生成四份 Loon 域名列表共 81 条。13 项单测通过，GitHub raw 与三台 Mac 的四份缓存分别比对一致。含 tnc 的复合规则仅在 Surge 使用。
