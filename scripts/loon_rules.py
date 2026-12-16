@@ -24,13 +24,6 @@ def render(name):
     return convert(name, (ROOT / 'rules/custom' / (name + '.list')).read_text())
 
 
-if __name__ == '__main__':
-    dest = ROOT / 'rules/loon'
-    dest.mkdir(exist_ok=True)
-    for name in NAMES:
-        (dest / (name + '.list')).write_text(render(name))
-
-
 # Stable names, independent of the private node/group labels on each device.
 DESKTOP = (*NAMES, 'region-us', 'region-hk', 'region-jp', 'choice', 'media-alt')
 OVERRIDES = {
@@ -54,6 +47,10 @@ def desktop():
 
 
 if __name__ == '__main__':
+    dest = ROOT / 'rules/loon'
+    dest.mkdir(exist_ok=True)
+    for name in NAMES:
+        (dest / (name + '.list')).write_text(render(name))
     directory = ROOT / 'rules/desktop'
     directory.mkdir(exist_ok=True)
     for key, contents in desktop().items():

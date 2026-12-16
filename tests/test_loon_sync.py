@@ -22,6 +22,12 @@ class Sync(unittest.TestCase):
         with self.assertRaises(ValueError):
             build(TEXT, RULES + 'DOMAIN,example.org,tailscal\n')
 
+    def test_desktop_list_transition(self):
+        updated = TEXT + 'tag=shared-region\n' * 5
+        self.assertEqual(build(updated, RULES), updated.replace('old\n', RULES))
+        with self.assertRaises(ValueError):
+            build(updated + 'tag=shared-extra\n', RULES)
+
     def test_reject_unsafe_source(self):
         for bad in (RULES + '[Proxy]\n', RULES + 'https://example.org', ''):
             with self.assertRaises(ValueError):

@@ -1,9 +1,30 @@
 # Loon 公共分流
 
-维护 rules/custom 下的原始域名列表后，运行 `python3 scripts/loon_rules.py` 和
-`python3 -m unittest discover -s tests`，将 rules/loon 的更新一并提交。
-Loon 的远程规则按 direct-work、proxy-custom、direct-personal、proxy-media 排列，
-分别选择直连、设备的默认代理、直连、设备的影音策略。保留本地优先规则。
+桌面端在 [Remote Rule] 引用本分支 rules/desktop 的九份列表，Raw URL 前缀为
+`https://raw.githubusercontent.com/yanganan/surge-rules/codex/loon-desktop/rules/desktop/`。
+本地优先例外保留在 [Rule]。手机未切换。两条 [Remote Proxy] 分别是自建与第三方，
+不计入域名列表。现有手工单节点仍承担默认出口，不在公开仓库保存节点或订阅凭据。
+
+| 文件名（.list） | 本地策略 |
+|---|---|
+| direct-work、direct-personal | 直连 |
+| proxy-custom | 默认代理 |
+| region-us、region-hk、region-jp | 美国、香港、日本各自的策略组 |
+| choice | 手动选择组 |
+| proxy-media、media-alt | 通用影音、独立影音组 |
+
+修改公共规则时，只编辑 rules/custom 源列表。若域名需要特殊地区或策略，在
+scripts/loon_rules.py 的 OVERRIDES 中指定。运行以下命令，将源文件和生成结果一并提交到
+codex/loon-desktop。不要直接修改生成物。rules/loon 保留旧四份列表兼容性。
+
+```sh
+python3 scripts/loon_rules.py
+python3 -m unittest discover -s tests
+git diff --check
+```
+
+Loon 按自身刷新机制读取 GitHub，必要时在客户端刷新远程规则。
+GitHub 仅处理公共域名。新增节点请使用既有两路订阅，勿在此粘贴地址。
 
 输出仅做域名匹配，不承诺 Surge 的 extended-matching 语义。含 tnc 的复合 AND
 规则仍由 Surge 使用，不展开成宽泛的域名规则。广告和第三方订阅沿用客户端原配置。
@@ -15,7 +36,7 @@ bypass-tun 中加入组网地址段。订阅、证书、节点、完整配置和
 
 在主力 Mac 的活动桌面配置中维护本地 `[Rule]`，先从项目根目录预览。
 目标机用已验证的 SSH 别名。传输内容仅含工具和分流段，使用目标机自己的
-订阅、证书、插件、DNS 和四份远程列表。请勿把完整配置或私有规则提交到仓库。
+订阅、证书、插件、DNS 和九份远程列表。请勿把完整配置或私有规则提交到仓库。
 
 ```sh
 python3 scripts/loon_sync.py --host mac-mini-ts --host jeremy-mac-ts
@@ -41,7 +62,7 @@ python3 scripts/loon_sync.py --apply --host mac-mini-ts --host jeremy-mac-ts
 python3 scripts/install_loon_auto.py mac-mini-ts jeremy-mac-ts
 ```
 
-主力机的用户级任务 `com.xavier.loon-sync` 登录时及每 90 秒读取一次活动桌面配置。最近 15 秒内刚修改的文件延后一轮。仅传输规范化的本地 Rule 段，通过 SSH 发送到两台设备的私有收件目录，在相同会话内让目标机检查并应用。仅支持 Desktop-Shared.lcf 及脚本生成的 Desktop-Sync 配置。保持四份公共列表，订阅、策略组、证书、插件、DNS 等仍各自维护。远程列表内容经 GitHub 独立更新。
+主力机的用户级任务 `com.xavier.loon-sync` 登录时及每 90 秒读取一次活动桌面配置。最近 15 秒内刚修改的文件延后一轮。仅传输规范化的本地 Rule 段，通过 SSH 发送到两台设备的私有收件目录，在相同会话内让目标机检查并应用。仅支持 Desktop-Shared.lcf 及脚本生成的 Desktop-Sync 配置。保持九份公共列表，订阅、策略组、证书、插件、DNS 等仍各自维护。远程列表内容经 GitHub 独立更新。
 
 第一次运行要求规则相同。接收机自行修改后会显示 conflict，需人工核对，不能直接覆盖。远端关闭 Loon 时暂停变更。无变化不重启，有变化会短暂断开该设备的 Loon。失败后尝试回退，同一个失败版本冷却 30 分钟。源端离线或睡眠时不发布，接收机离线时下一轮补发。
 

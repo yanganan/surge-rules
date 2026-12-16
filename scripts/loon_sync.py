@@ -15,7 +15,9 @@ BASE = 'Desktop-Shared.lcf'
 
 
 def active():
-    name = subprocess.check_output(['defaults', 'read', str(PREF), KEY], text=True).strip()
+    import plistlib
+    with Path(str(PREF) + '.plist').open('rb') as pref:
+        name = plistlib.load(pref)[KEY]
     if name != BASE and not re.fullmatch(r'Desktop-Sync-[a-f0-9]{12}\.lcf', name):
         raise ValueError('Unexpected active profile')
     return name, (ROOT / 'config' / name).read_text()
@@ -53,8 +55,8 @@ def build(text, rules):
             not re.search(r'(?m)^dns-server\s*=\s*system\s*$', before)
             or re.search(r'(?m)^bypass-tun.*100\.64\.0\.0/10', before)):
         raise ValueError('Unexpected desktop DNS or VPN settings')
-    if after.count('tag=shared-') != 4:
-        raise ValueError('Expected four shared remote lists')
+    if after.count('tag=shared-') not in (4, 9):
+        raise ValueError('Unexpected shared list count')
     return before + '[Rule]\n' + normalize(rules) + '[Remote Rule]\n' + after
 
 

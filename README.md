@@ -1,4 +1,10 @@
-# Surge 自建节点托管配置与规则集
+# 桌面 Loon 规则与 Surge 兼容配置
+
+桌面现用 [九份 GitHub 分流列表](rules/desktop)，维护方法见 [Loon 操作说明](docs/loon.md)。
+规则源在 rules/custom，地区与策略映射在 scripts/loon_rules.py。节点订阅在各客户端独立维护。
+本分支仍被桌面引用，请保留订阅 URL。下方是旧 Surge 体系的历史记录，桌面已停用旧同步服务。
+
+## 历史 Surge 方案
 
 以单一来源（Git + 自建 `sub-server`）统一管理多台 Mac（公司双机 + 家里 Mac mini 网关）与 iOS 的 Surge 配置，彻底移除 69 云订阅和 Mac 端冗余 iOS 脚本，全部使用自部署 VPS 节点（DMIT + 6 台 Oracle）。
 
