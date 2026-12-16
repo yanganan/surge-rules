@@ -29,3 +29,32 @@ if __name__ == '__main__':
     dest.mkdir(exist_ok=True)
     for name in NAMES:
         (dest / (name + '.list')).write_text(render(name))
+
+
+# Stable names, independent of the private node/group labels on each device.
+DESKTOP = (*NAMES, 'region-us', 'region-hk', 'region-jp', 'choice', 'media-alt')
+OVERRIDES = {
+    'region-us': ('bfl.ml', 'apple-relay.apple.com', 'us3.staryuki.me'),
+    'region-hk': ('modelservice', 'cloudflare.com', 'notion.so'),
+    'region-jp': ('sehuatang',),
+    'choice': ('cdn.jiashule.com', 'xlog.app', 'vi-hk-1.vfing.de', 'su.viclub.top',
+               'docker.io', 'linux.do'),
+    'media-alt': ('emby.alien666.me', 'wmxz.567996.xyz'),
+}
+
+
+def desktop():
+    output = {name: [] for name in DESKTOP}
+    for name in NAMES:
+        for line in render(name).splitlines():
+            target = next((k for k, domains in OVERRIDES.items()
+                           if line.split(',')[1] in domains), name)
+            output[target].append(line)
+    return {k: '\n'.join(v) + '\n' for k, v in output.items()}
+
+
+if __name__ == '__main__':
+    directory = ROOT / 'rules/desktop'
+    directory.mkdir(exist_ok=True)
+    for key, contents in desktop().items():
+        (directory / (key + '.list')).write_text(contents)

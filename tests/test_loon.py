@@ -16,3 +16,14 @@ class LoonRules(unittest.TestCase):
     def test_no_unknown_rules(self):
         with self.assertRaises(ValueError):
             convert('proxy-custom', 'URL-REGEX,test,extended-matching')
+
+    def test_desktop_complete_and_ordered(self):
+        from scripts.loon_rules import desktop
+        lists = desktop()
+        self.assertCountEqual([r for n in NAMES for r in render(n).splitlines()],
+                              [r for s in lists.values() for r in s.splitlines()])
+        for name, text in lists.items():
+            self.assertTrue(text.strip())
+            self.assertEqual(text, (ROOT / 'rules/desktop' / (name + '.list')).read_text())
+        self.assertIn('DOMAIN-KEYWORD,bigmodel.cn', lists['direct-work'])
+        self.assertIn('DOMAIN-KEYWORD,notion.so', lists['region-hk'])
