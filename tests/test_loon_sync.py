@@ -1,0 +1,26 @@
+import unittest
+from scripts.loon_sync import split, normalize, build
+
+RULES = """IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+DOMAIN-SUFFIX,ts.net,DIRECT
+DOMAIN-KEYWORD,api.z.ai,DIRECT
+DOMAIN-KEYWORD,bigmodel.cn,DIRECT
+"""
+TEXT = '[General]\ndns-server = system\n[Rule]\nold\n[Remote Rule]\n' + 'tag=shared-test\n' * 4
+
+
+class Sync(unittest.TestCase):
+    def test_only_rules(self):
+        new = build(TEXT, RULES + 'DOMAIN-KEYWORD,bigmodel.cn,DIRECT\n')
+        self.assertEqual(new, TEXT.replace('old\n', RULES))
+        self.assertEqual(new, build(new, split(new)[1]))
+
+    def test_reject_unsafe_source(self):
+        for bad in (RULES + '[Proxy]\n', RULES + 'https://example.org', ''):
+            with self.assertRaises(ValueError):
+                normalize(bad)
+
+    def test_reject_mobile_or_wrong_dns(self):
+        for bad in ('tailscale\n' + TEXT, TEXT.replace('system', '198.18.0.2')):
+            with self.assertRaises(ValueError):
+                build(bad, RULES)

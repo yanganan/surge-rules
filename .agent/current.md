@@ -2,14 +2,14 @@
 
 <!-- project-state:current:start -->
 - 项目目标：维护 Surge 与 Loon 共享域名分流，分离桌面端和移动端组网配置
-- 当前任务：Loon 公共规则与桌面迁移
-- 状态：in_progress
-- 已完成/摘要：codex/loon-desktop 2dbf477 已发布四份域名列表，三台 Mac 均已下载，主力与家庭端已切换
-- 下一步：验证办公端退出原代理后的路由和重登录持久性
-- 验证证据：python3 -m unittest discover -s tests 13/13，git diff --check，四份远程文件 cmp 一致
-- 真实观察：三台缓存与源文件匹配，主力及家庭端外网与组网分离，HTTPS 成功
+- 当前任务：桌面分流同步和模型解析修复
+- 状态：completed
+- 已完成/摘要：三个桌面客户端分别启用独立配置副本，验证真实模型调用及认证
+- 下一步：更改本地分流后先预览，按 docs/loon.md 同步
+- 验证证据：python3 -m unittest discover -s tests 16/16；py_compile；git diff --check；三端预览无变更
+- 真实观察：三端外网走 Loon，模型域名 HTTPS 200，两个客户端真实推理均成功，匿名 401，流式响应完成
 - 项目经验主题：.agent/topics/surge-rule-migration.md
 - 知识沉淀状态：candidate
-- 剩余风险：办公端仍需退出原代理，移动端未改，分支仍被订阅
-- 更新时间：2026-12-16T21:12:36+08:00
+- 剩余风险：未验重启和跨网漫游，远程列表仍依赖当前分支，移动端未变更
+- 更新时间：2026-12-16T21:25:46+08:00
 <!-- project-state:current:end -->

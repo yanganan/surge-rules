@@ -10,3 +10,25 @@ Loon 的远程规则按 direct-work、proxy-custom、direct-personal、proxy-med
 
 移动端保留内置组网。桌面端由独立 Tailscale 管理组网，避免在 Loon 的
 bypass-tun 中加入组网地址段。订阅、证书、节点、完整配置和设备身份仅留在本地。
+
+## 三台 Mac 同步
+
+在主力 Mac 的活动桌面配置中维护本地 `[Rule]`，先从项目根目录预览。
+目标机用已验证的 SSH 别名。传输内容仅含工具和分流段，使用目标机自己的
+订阅、证书、插件、DNS 和四份远程列表。请勿把完整配置或私有规则提交到仓库。
+
+```sh
+python3 scripts/loon_sync.py --host mac-mini-ts --host jeremy-mac-ts
+python3 scripts/loon_sync.py --stage --host mac-mini-ts --host jeremy-mac-ts
+python3 scripts/loon_sync.py --apply --host mac-mini-ts --host jeremy-mac-ts
+```
+
+默认仅预览。stage 新建副本，apply 依次切换和短暂重启 Loon。
+目标本地分流会被主力版本取代，旧文件保留。只切换远端可加 --remote-only。
+切换时检查 Loon、Tailscale 和模型域名 HTTPS，失败尝试恢复上一个配置。
+连接中断后先检查实际选中配置。再次预览应全部显示 changed False。
+这项操作不改系统 DNS，也不重写远程规则的订阅地址。
+
+如果从旧代理迁移后只有部分 HTTPS 失败，先比较 Wi-Fi 手动 DNS 和 DHCP 返回值。
+确认手动项是过期的代理 DNS 后恢复自动获取，保留办公网解析能力。
+不能仅凭虚拟 IP 判断故障。最终验证需包含已认证的模型请求。
