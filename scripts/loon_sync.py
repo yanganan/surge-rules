@@ -47,7 +47,9 @@ def normalize(rules):
 
 def build(text, rules):
     before, _, after = split(text)
-    if ('tailscal' in text.lower() or 'tskey-' in text or
+    directives = (line.lower() for line in (text + '\n' + rules).splitlines()
+                  if not line.lstrip().startswith(('#', ';')))
+    if (any('tailscal' in line for line in directives) or 'tskey-' in text.lower() or
             not re.search(r'(?m)^dns-server\s*=\s*system\s*$', before)
             or re.search(r'(?m)^bypass-tun.*100\.64\.0\.0/10', before)):
         raise ValueError('Unexpected desktop DNS or VPN settings')

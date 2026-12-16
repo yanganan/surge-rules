@@ -15,6 +15,13 @@ class Sync(unittest.TestCase):
         self.assertEqual(new, TEXT.replace('old\n', RULES))
         self.assertEqual(new, build(new, split(new)[1]))
 
+    def test_comment_is_not_embedded_vpn(self):
+        marked = '# Tailscale stays independent\n' + RULES
+        new = build(TEXT, marked)
+        self.assertEqual(build(new, marked), new)
+        with self.assertRaises(ValueError):
+            build(TEXT, RULES + 'DOMAIN,example.org,tailscal\n')
+
     def test_reject_unsafe_source(self):
         for bad in (RULES + '[Proxy]\n', RULES + 'https://example.org', ''):
             with self.assertRaises(ValueError):

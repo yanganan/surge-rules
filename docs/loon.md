@@ -32,3 +32,23 @@ python3 scripts/loon_sync.py --apply --host mac-mini-ts --host jeremy-mac-ts
 如果从旧代理迁移后只有部分 HTTPS 失败，先比较 Wi-Fi 手动 DNS 和 DHCP 返回值。
 确认手动项是过期的代理 DNS 后恢复自动获取，保留办公网解析能力。
 不能仅凭虚拟 IP 判断故障。最终验证需包含已认证的模型请求。
+
+## 自动同步（桌面端）
+
+主力 Mac 为唯一编辑端。安装或更新脚本时在该机仓库运行以下命令。安装器需要三台 Mac 都已登录，有可用的 SSH 别名和已确认的主机密钥。
+
+```sh
+python3 scripts/install_loon_auto.py mac-mini-ts jeremy-mac-ts
+```
+
+主力机的用户级任务 `com.xavier.loon-sync` 登录时及每 90 秒读取一次活动桌面配置。最近 15 秒内刚修改的文件延后一轮。仅传输规范化的本地 Rule 段，通过 SSH 发送到两台设备的私有收件目录，在相同会话内让目标机检查并应用。仅支持 Desktop-Shared.lcf 及脚本生成的 Desktop-Sync 配置。保持四份公共列表，订阅、策略组、证书、插件、DNS 等仍各自维护。远程列表内容经 GitHub 独立更新。
+
+第一次运行要求规则相同。接收机自行修改后会显示 conflict，需人工核对，不能直接覆盖。远端关闭 Loon 时暂停变更。无变化不重启，有变化会短暂断开该设备的 Loon。失败后尝试回退，同一个失败版本冷却 30 分钟。源端离线或睡眠时不发布，接收机离线时下一轮补发。
+
+```sh
+cat ~/.local/share/loon-sync/status.json
+launchctl print gui/$(id -u)/com.xavier.loon-sync
+launchctl kickstart gui/$(id -u)/com.xavier.loon-sync
+```
+
+源端 delivered 表示接收成功，目标侧 status.json 的 current 或 applied 及相同摘要才是核对依据。retry 时检查目标状态、SSH、远端登录和应用权限。暂停使用 launchctl bootout gui/$(id -u)/com.xavier.loon-sync，重新加载使用 launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.xavier.loon-sync.plist。长期暂停需另行 disable，恢复前 enable。运行副本与收件目录均在 ~/.local/share/loon-sync，不提交到仓库。
