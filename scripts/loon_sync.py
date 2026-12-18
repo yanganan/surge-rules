@@ -65,13 +65,16 @@ def activate(name, old):
         return subprocess.check_output(args, text=True, timeout=15)
 
     def switch(profile):
-        run('scutil', '--nc', 'stop', 'Loon')
-        time.sleep(1)
         run('osascript', '-e', 'tell application id "com.ruikq.decar" to quit')
         time.sleep(1)
         run('defaults', 'write', str(PREF), KEY, '-string', profile)
         run('open', '-g', '-a', 'Loon')
         time.sleep(2)
+        if active()[0] != profile:
+            raise RuntimeError('Loon did not persist selection')
+        # On-demand reconnect can race a preference write if stopped first.
+        run('scutil', '--nc', 'stop', 'Loon')
+        time.sleep(3)
         run('scutil', '--nc', 'start', 'Loon')
         for _ in range(25):
             time.sleep(1)
@@ -83,8 +86,8 @@ def activate(name, old):
         switch(name)
         if not run('scutil', '--nc', 'status', 'Tailscale').startswith('Connected'):
             raise RuntimeError('Tailscale not active')
-        run('curl', '--noproxy', '*', '-fsS', '--max-time', '8', '-o', '/dev/null',
-            'https://open.bigmodel.cn')
+        for url in ('https://open.bigmodel.cn', 'https://www.google.com/generate_204'):
+            run('curl', '--noproxy', '*', '-fsS', '--max-time', '10', '-o', '/dev/null', url)
     except Exception:
         switch(old)
         raise
@@ -94,7 +97,11 @@ def activate(name, old):
 def stage(rules, write, apply):
     old, text = active()
     new = build(text, rules)
-    digest = hashlib.sha256(normalize(rules).encode()).hexdigest()[:12]
+    stage_profile(old, text, new, write, apply)
+
+
+def stage_profile(old, text, new, write, apply):
+    digest = hashlib.sha256(new.encode()).hexdigest()[:12]
     print('rules', digest, 'current', old, 'changed', new != text)
     if not write or new == text:
         return

@@ -31,7 +31,7 @@ def save(path, value):
     tmp.replace(path)
 
 
-def checked(text):
+def check_rules(text):
     if len(text.encode()) > 262144 or '\x00' in text:
         raise ValueError('invalid size')
     rules = sync.normalize(text)
@@ -41,12 +41,112 @@ def checked(text):
     return rules
 
 
+# The wire format contains no subscription URLs, node definitions or script sections.
+REMOTE_ROW = re.compile(r'^(https://[^,\s]+,\s*policy=)([^,]+), tag=([^,]+), enabled=(true|false)$')
+NAME = re.compile(r'[\w .+-]{1,80}')
+
+
+def unpack_profile(text):
+    before, rules, tail = sync.split(text)
+    prefix, groups = before.split('[Proxy Group]\n')
+    remote, rest = tail.split('[Host]\n')
+    return prefix, groups, rules, remote, rest
+
+
+def remote_rows(remote):
+    rows = {}
+    for line in remote.splitlines():
+        if not line.strip():
+            continue
+        m = REMOTE_ROW.fullmatch(line)
+        if not m or m[3] in rows or not NAME.fullmatch(m[3]):
+            raise ValueError('Invalid or duplicate remote tag')
+        rows[m[3]] = (m[1], m[2], m[4])
+    return rows
+
+
+def pack(text):
+    _, groups, rules, remote, _ = unpack_profile(text)
+    policies = {tag: [policy, enabled] for tag, (_, policy, enabled) in remote_rows(remote).items()}
+    return checked(json.dumps(dict(version=2, rules=rules, groups=groups, policies=policies), ensure_ascii=False))
+
+
+def checked(raw):
+    if not raw.startswith('{'):
+        return check_rules(raw)
+    if len(raw.encode()) > 262144:
+        raise ValueError('Oversized policy')
+    data = json.loads(raw)
+    if set(data) != {'version', 'rules', 'groups', 'policies'} or data['version'] != 2:
+        raise ValueError('Unknown policy format')
+    data['rules'] = check_rules(data['rules'])
+    for line in data['groups'].split('\n'):
+        if not line:
+            continue
+        if not re.fullmatch(r'[\w .+-]+ = (?:fallback|select|url-test),[\w .+,=-]+', line):
+            raise ValueError('Unsupported group syntax')
+    for tag, (policy, enabled) in data['policies'].items():
+        if not NAME.fullmatch(tag) or not NAME.fullmatch(policy) or enabled not in ('true', 'false'):
+            raise ValueError('Invalid remote policy')
+    payload = json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
+    if len(payload.encode()) > 262144:
+        raise ValueError('Oversized normalized policy')
+    return payload
+
+
+def render(text, raw):
+    data = json.loads(checked(raw))
+    prefix, _, _, remote, rest = unpack_profile(text)
+    rows = remote_rows(remote)
+    if rows.keys() != data['policies'].keys():
+        raise ValueError('Remote tags differ')
+    groups = data['groups']
+    known = {'DIRECT', 'REJECT'}
+    for section in ('Proxy', 'Remote Proxy', 'Remote Filter'):
+        block = prefix.split('[' + section + ']\n')[1].split('\n[')[0]
+        known.update(line.split('=', 1)[0].strip() for line in block.splitlines() if '=' in line)
+    graph = {}
+    for line in groups.splitlines():
+        if not line:
+            continue
+        name, spec = line.split(' = ', 1)
+        targets = [s.strip() for s in spec.split(',')[1:] if '=' not in s]
+        if not targets or name in known or name in graph:
+            raise ValueError('Invalid group')
+        graph[name] = targets
+    pending = dict(graph)
+    while pending:
+        resolved = [n for n, targets in pending.items() if set(targets) <= known]
+        if not resolved:
+            raise ValueError('Missing target or group cycle')
+        for name in resolved:
+            known.add(name)
+            del pending[name]
+    lines = []
+    for tag, (source, _, _) in rows.items():
+        policy, enabled = data['policies'][tag]
+        if policy not in known:
+            raise ValueError('Unknown remote policy')
+        lines.append(f'{source}{policy}, tag={tag}, enabled={enabled}')
+    for line in data['rules'].splitlines():
+        if line and not line.startswith(('#', ';')):
+            fields = line.split(',')
+            if fields[-2 if fields[-1] == 'no-resolve' else -1] not in known:
+                raise ValueError('Unknown rule policy')
+    result = prefix + '[Proxy Group]\n' + groups + '[Rule]\n' + data['rules']
+    result += '[Remote Rule]\n' + '\n'.join(lines) + '\n\n[Host]\n' + rest
+    sync.build(result, data['rules'])
+    if pack(result) != raw:
+        raise ValueError('Policy roundtrip failed')
+    return result
+
+
 def current():
     name, text = sync.active()
     if sync.active() != (name, text):
         raise ValueError('profile changed while reading')
-    rules = checked(sync.split(text)[1])
-    sync.build(text, rules)
+    rules = pack(text)
+    render(text, rules)
     return rules
 
 
@@ -60,6 +160,8 @@ def decision(local, incoming, accepted):
 
 def receive():
     rules = checked(sys.stdin.read(262145))
+    if not rules.startswith('{'):
+        raise ValueError('Upgrade publisher first')
     if not INBOX.exists() or INBOX.read_text() != rules:
         save(INBOX, rules)
     run_status('consume', [])
@@ -100,7 +202,13 @@ def consume():
         if not subprocess.check_output(['scutil', '--nc', 'status', 'Loon'], text=True).startswith('Connected'):
             return {'state': 'paused'}
         save(FAILED, target)
-        sync.stage(incoming, True, True)
+        if incoming.startswith('{'):
+            old, text = sync.active()
+            if digest(pack(text)) != local:
+                raise RuntimeError('Concurrent local edit')
+            sync.stage_profile(old, text, render(text, incoming), True, True)
+        else:
+            sync.stage(incoming, True, True)
         if digest(current()) != target:
             raise RuntimeError('readback failed')
         FAILED.unlink()

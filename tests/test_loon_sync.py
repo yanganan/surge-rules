@@ -37,3 +37,27 @@ class Sync(unittest.TestCase):
         for bad in ('tailscale\n' + TEXT, TEXT.replace('system', '198.18.0.2')):
             with self.assertRaises(ValueError):
                 build(bad, RULES)
+
+
+class Activate(unittest.TestCase):
+    def test_select_before_reconnect_and_rollback(self):
+        from unittest.mock import patch
+        from scripts import loon_sync as s
+        calls = []
+        selected = ['old']
+
+        def run(args, **kwargs):
+            calls.append(list(args))
+            if args[0] == 'defaults':
+                selected[0] = args[-1]
+            if args[-1].endswith('/generate_204'):
+                raise RuntimeError('probe failed')
+            return 'Connected'
+
+        with patch.object(s.subprocess, 'check_output', side_effect=run), \
+                patch.object(s.time, 'sleep'), patch.object(s, 'active', side_effect=lambda: (selected[0], '')):
+            with self.assertRaisesRegex(RuntimeError, 'probe failed'):
+                s.activate('new', 'old')
+        self.assertEqual(selected[0], 'old')
+        self.assertLess(next(i for i, cmd in enumerate(calls) if cmd[0] == 'defaults'),
+                        calls.index(['scutil', '--nc', 'stop', 'Loon']))
