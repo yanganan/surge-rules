@@ -13,7 +13,7 @@
     "options": [
       "extended-matching"
     ],
-    "count": 16
+    "count": 17
   },
   {
     "file": "custom/direct-personal.list",
@@ -21,7 +21,7 @@
     "options": [
       "extended-matching"
     ],
-    "count": 20
+    "count": 28
   },
   {
     "file": "custom/proxy-media.list",
@@ -37,7 +37,7 @@
     "options": [
       "extended-matching"
     ],
-    "count": 389
+    "count": 386
   },
   {
     "file": "ads/reject.list",

@@ -1,5 +1,7 @@
 # Surge 自建节点托管配置与规则集
 
+[可选 v2 分流片段与迁移校验](docs/routing-v2.md)适用于 Surge 和 Loon，现有托管入口保持不变。
+
 以单一来源（Git + 自建 `sub-server`）统一管理多台 Mac（公司双机 + 家里 Mac mini 网关）与 iOS 的 Surge 配置，彻底移除 69 云订阅和 Mac 端冗余 iOS 脚本，全部使用自部署 VPS 节点（DMIT + 6 台 Oracle）。
 
 ## 架构与同步方式（不依赖 iCloud）
