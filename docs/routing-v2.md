@@ -19,12 +19,14 @@
 | --- | --- | --- | --- |
 | 1 | youtube.list（15） | YouTube | MEDIA |
 | 2 | media.list（10） | Netflix、Spotify | MEDIA |
-| 3 | daily.list（22） | AI、Google、GitHub、Telegram | DAILY |
+| 3 | daily.list（49） | AI、Google、GitHub、Telegram | DAILY |
 | 4 | 未命中 | 不载入泛海外集合 | DIRECT |
 
 YouTube 的 API、播放器、缩略图和视频流先于 Google。共享列表中有 5 个子域也属于日常组父域，保留更具体的影音匹配。补充集合覆盖更多域名及客户端支持的其他规则，离线测试不证明上游当前内容。Google、Gemini 与 AI 中的同策略重叠不影响目标组。
 
 Surge 以 RULE-SET 顺序引用，外部补充集合沿用原有 extended-matching 和 no-resolve。Loon 以 Remote Rule 的 policy、tag 和 enabled 映射，FINAL 放在本地 Rule 段末尾。实际匹配须确认本地规则、插件和远程资源的优先级。不要直接搬用 Surge 的 DOMAIN-SET、逻辑表达式、URL 正则、扩展匹配、特殊拒绝动作或 dns-failed。需要这些行为时逐端验证。
+
+日常清单包含 X、Reddit、Instagram、Facebook、Discord、WhatsApp、Wikipedia、LinkedIn、Dropbox、Threads 的常用域名。使用完整域名后缀，保留未命中流量的直连行为。迁移时应同时核验旧版移除的服务及域名边界。
 
 ## 校验
 

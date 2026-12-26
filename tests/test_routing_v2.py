@@ -72,7 +72,7 @@ class RoutingTests(unittest.TestCase):
 
     def test_domain_priority(self):
         rules = []
-        for name, count in (("youtube", 15), ("media", 10), ("daily", 22)):
+        for name, count in (("youtube", 15), ("media", 10), ("daily", 49)):
             rows = members(RULES / "v2" / (name + ".list"))
             self.assertEqual(len(rows), count)
             for kind, suffix in rows:
@@ -91,8 +91,14 @@ class RoutingTests(unittest.TestCase):
                        "youtubei.googleapis.com youtube-ui.l.google.com yt3.ggpht.com",
             "media": "www.netflix.com audio.spotify.com",
             "daily": "api.openai.com claude.ai gemini.google.com www.google.com "
-                     "github.com raw.githubusercontent.com t.me api.telegram.org",
-            "DIRECT": "example.org www.baidu.com notyoutube.com youtube.com.example.org",
+                     "github.com raw.githubusercontent.com t.me api.telegram.org "
+                     "x.com api.x.com twitter.com api.twitter.com t.co twttr.com "
+                     "pbs.twimg.com video.twimg.com abs.twimg.com "
+                     "www.reddit.com www.instagram.com www.facebook.com discord.com "
+                     "www.whatsapp.com en.wikipedia.org www.linkedin.com "
+                     "www.dropbox.com www.threads.com",
+            "DIRECT": "example.org www.baidu.com notyoutube.com youtube.com.example.org "
+                      "ex.com notwitter.com x.com.example.org twimg.com.example.org text.co",
         }.items():
             for host in hosts.split():
                 hit = next((name for suffix, name in rules
